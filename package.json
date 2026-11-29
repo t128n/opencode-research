@@ -10,9 +10,10 @@
     "index.ts",
     "agents"
   ],
-  "dependencies": {
-    "@opencode/plugin": "latest"
-  },
   "repository": "github:t128n/opencode-research",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@opencode/plugin": "^2.4.2",
+    "@types/node": "^26.6.11"
+  }
 }
