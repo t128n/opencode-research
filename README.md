@@ -28,6 +28,13 @@ Then run `/setup-research` once in any session — it writes the research agent 
 `~/.config/opencode/agents/research.md` (run `/setup-research force` to update an
 existing file). That's it.
 
+Custom search engines: pass hosts and the command probes each one (JSON API →
+HTML page → bot-wall check) and bakes the verified recipe into the agent prompt:
+
+```sh
+/setup-research bing.com duckduckgo.com search.example.com force
+```
+
 Per-project alternative: clone anywhere and reference it in `opencode.jsonc`:
 
 ```jsonc
