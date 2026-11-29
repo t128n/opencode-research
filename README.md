@@ -24,15 +24,18 @@ git clone https://github.com/t128n/opencode-research ~/.config/opencode/plugins/
 opencode service restart
 ```
 
-Then run `/setup-research` once in any session — it writes the research agent to
-`~/.config/opencode/agents/research.md` (run `/setup-research force` to update an
-existing file). That's it.
+Then run `/setup-research` once in any session — it probes search engines and
+writes the research agent to `~/.config/opencode/agents/research.md`. That's it.
 
-Custom search engines: pass hosts and the command probes each one (JSON API →
-HTML page → bot-wall check) and bakes the verified recipe into the agent prompt:
+The plugin installs `/setup-research` as a plain OpenCode command
+(`~/.config/opencode/commands/setup-research.md`) and keeps it in sync on every
+load. It accepts engine hosts, probes each one (JSON API → HTML page → bot-wall
+check) via `scripts/probe-engines.sh`, and bakes the verified recipe per engine
+into the agent prompt:
 
 ```sh
-/setup-research bing.com duckduckgo.com search.example.com force
+/setup-research bing.com duckduckgo.com search.example.com
+/setup-research bing.com duckduckgo.com force   # overwrite an existing file
 ```
 
 Per-project alternative: clone anywhere and reference it in `opencode.jsonc`:
