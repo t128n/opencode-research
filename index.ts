@@ -5,21 +5,11 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs"
 
 // Research plugin for OpenCode v2:
 // - registers the Context7 docs MCP server
-// - injects a research-discipline block into every agent's system prompt
-//   (research happens in the browser: Browse MCP tabs or the desktop browser)
 // - ships a `/setup-research` command that installs the research agent file
+//   (the research discipline lives in that agent's own system prompt - no
+//   injection into other agents)
 //
 // No other dependencies: no search backend, no Docker, no uv/npx.
-
-const RULES = [
-  "## Research discipline",
-  "- Facts (versions, APIs, error causes, compatibility, releases) come from tools, not memory. Research before you answer.",
-  "- For install, build and environment errors: look up the exact error message in a search engine with the browser before proposing a fix.",
-  "- Use the browser tools (Browse MCP tabs or the built-in desktop browser): open a search engine (e.g. Bing), read the results page, then open the best links.",
-  "- For library or API questions, use the Context7 docs tool before raw web search.",
-  "- If a lookup returns nothing useful, change the query - error verbatim, drop version numbers, check the vendor's issue tracker - before you conclude.",
-  "- Cite the source URL for every web fact; label anything unverified as an assumption.",
-].join("\n")
 
 const AGENT_MD = `---
 description: Lead agent with research discipline - browser-first debugging, verified reporting
@@ -80,18 +70,6 @@ export default Plugin.define({
           await ctx.session.prompt({ sessionID, text: msg, delivery: "queue" })
         },
       })
-    })
-
-    // Disable the system-prompt injection with:
-    //   "plugins": [{ "package": "...", "options": { "rules": false } }]
-    const options = ctx.options as Record<string, unknown> | undefined
-    if (options?.rules === false) return
-
-    await ctx.session.hook("context", (event: any) => {
-      const blocks = event?.system
-      if (!Array.isArray(blocks)) return
-      if (blocks.some((b: any) => typeof b?.text === "string" && b.text.includes("## Research discipline"))) return
-      blocks.push({ type: "text", text: RULES })
     })
   },
 })

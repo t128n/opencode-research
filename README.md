@@ -3,12 +3,11 @@
 OpenCode plugin that gives every agent a research discipline and the tools to act on it.
 
 - Registers the `context7` MCP server — library/API docs (`https://mcp.context7.com/mcp`)
-- Injects a research-discipline block into every agent's system prompt:
-  research in the browser before answering (Browse MCP tabs or the built-in
-  desktop browser), cite sources, verify before reporting.
-- Ships a `research` agent (`agents/research.md`) with the same discipline as its
-  full system prompt. The plugin API can modify but not create agents, so the
-  `/setup-research` command writes the file for you.
+- Ships a `research` agent (`agents/research.md`) whose full system prompt is the
+  research discipline: research in the browser before answering (Browse MCP tabs
+  or the built-in desktop browser), cite sources, verify before reporting.
+  Other agents are untouched. The plugin API can modify but not create agents,
+  so the `/setup-research` command writes the file for you.
 
 No other dependencies — no search backend, no Docker, no uv/npx.
 
@@ -47,19 +46,6 @@ server log instead (`~/.local/share/opencode/log/`) for
 2. Read the results page, open the best links
 3. Library/API questions go through Context7 first
 4. Cite the source URL for every web fact; never answer from memory
-
-## Options
-
-Disable the system-prompt injection (e.g. when project AGENTS.md already covers
-the rules):
-
-```jsonc
-{
-  "plugins": [
-    { "package": "/path/to/opencode-research", "options": { "rules": false } }
-  ]
-}
-```
 
 ## Known issues
 
