@@ -1,0 +1,18 @@
+{
+  "name": "opencode-research",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: research-discipline rules for every agent, DuckDuckGo search + Context7 docs MCP registration, and a research agent",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "agents"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "repository": "github:t128n/opencode-research",
+  "license": "MIT"
+}
