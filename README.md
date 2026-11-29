@@ -63,5 +63,4 @@ the rules):
 
 ## Known issues
 
-- #1 Dedicated search backend deferred (evidence + decision in the issue)
-- #5 Defuddle-based `web_extract` tool — open for later
+Tracked on GitHub: https://github.com/t128n/opencode-research/issues
