@@ -134,3 +134,4 @@ else
 fi
 echo "[setup-research] $action $FILE"
 [ "$action" = "skipped" ] && echo "[setup-research] re-run with force to overwrite an existing file"
+exit 0

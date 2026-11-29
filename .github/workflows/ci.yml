@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: bash syntax check
+        run: bash -n scripts/probe-engines.sh
+
+      - name: probe script smoke run (no engines, fresh install path)
+        run: |
+          bash scripts/probe-engines.sh
+          test -f ~/.config/opencode/agents/research.md
+          grep -q "## Search engines" ~/.config/opencode/agents/research.md
+          grep -q "## Research first" ~/.config/opencode/agents/research.md
+
+      - name: command file shape
+        run: |
+          head -1 commands/setup-research.md | grep -q '^---'
+          grep -q 'description:' commands/setup-research.md
+          grep -q 'probe-engines.sh' commands/setup-research.md
+          grep -q 'ARGUMENTS' commands/setup-research.md
+
+      - name: agent file default shape
+        run: |
+          grep -q '^mode: all' agents/research.md
+          grep -q '## Research first' agents/research.md
+          grep -q '## Verify before you report' agents/research.md
+
+      - name: node types compile
+        run: |
+          npm install --no-audit --no-fund
+          npx tsc -p tsconfig.json
